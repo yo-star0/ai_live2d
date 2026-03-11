@@ -1,0 +1,17 @@
+{
+  "name": "ai-live2d-viewer",
+  "version": "0.1.0",
+  "description": "PixiJS-based Live2D-lite character viewer with parallax and mesh deformation",
+  "scripts": {
+    "dev":   "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "pixi.js": "^7.4.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "vite":       "^5.1.4"
+  }
+}

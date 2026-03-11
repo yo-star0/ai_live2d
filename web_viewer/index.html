@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Live2D Viewer — パーツビューワ</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d0d1a;
+      color: #e0e0ff;
+      font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      width: 100%;
+      padding: 12px 24px;
+      background: rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    header .badge {
+      background: #6c63ff;
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    #app-wrapper {
+      display: flex;
+      flex: 1;
+      width: 100%;
+      max-width: 1200px;
+      padding: 24px;
+      gap: 24px;
+    }
+
+    #app {
+      flex: 1;
+      min-height: 600px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #111128;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      position: relative;
+    }
+
+    #app canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    #error-msg {
+      display: none;
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: rgba(0,0,0,0.7);
+      color: #ff8080;
+      font-size: 0.9rem;
+      border-radius: 12px;
+    }
+
+    aside {
+      width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .card h2 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a0a0cc;
+      margin-bottom: 10px;
+    }
+
+    .card p, .card li {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: #c8c8e8;
+    }
+
+    .card ul { padding-left: 1.2em; }
+
+    code {
+      background: rgba(108,99,255,0.2);
+      color: #b0a8ff;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: "Fira Code", monospace;
+      font-size: 0.78rem;
+    }
+
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.75rem;
+      color: #505070;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>AI Live2D Viewer</h1>
+  <span class="badge">PixiJS + SAM</span>
+</header>
+
+<div id="app-wrapper">
+  <!-- PixiJS canvas will be injected here -->
+  <div id="app">
+    <div id="error-msg"></div>
+  </div>
+
+  <aside>
+    <div class="card">
+      <h2>操作方法</h2>
+      <ul>
+        <li>マウスを動かすと各パーツが奥行きに応じて動きます（パララックス）</li>
+        <li>タッチデバイスにも対応しています</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>ファイル配置</h2>
+      <p>
+        <code>part_splitter</code> の出力を<br>
+        <code>web_viewer/dist/parts/</code> に配置してください。
+      </p>
+      <ul>
+        <li><code>parts/parts.json</code></li>
+        <li><code>parts/hair_back.png</code></li>
+        <li><code>parts/face.png</code> … など</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>レイヤー深度 (depth)</h2>
+      <ul>
+        <li><code>background</code> : 0.00</li>
+        <li><code>hair_back</code>  : 0.05</li>
+        <li><code>body</code>       : 0.08</li>
+        <li><code>face</code>       : 0.12</li>
+        <li><code>eye</code>        : 0.18</li>
+        <li><code>hair_front</code> : 0.15</li>
+        <li><code>accessory</code>  : 0.20</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<footer>ai_live2d — 無料 OSS スタック（SAM + PixiJS）</footer>
+
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
